@@ -148,3 +148,110 @@ btn.onclick = function () {
     footer.textContent = "阿瑞斯日志 · 最后更新 " + stamp + " · 个人游戏记录站";
     document.body.appendChild(footer);
 })();
+
+// 4) AI 助手入口：全站右下角悬浮按钮，点了跳到扣子商店的聊天页
+// 说明：用的是"公开链接"方式，不需要令牌，也不会把任何密钥放进页面
+(function renderAiEntry() {
+    var AI_URL = "https://lite.trae.cn/store/agent/7718670811493957667?bot_id=true";
+
+    if (document.querySelector(".ai-entry")) {
+        return;   // 已经有了就不重复加
+    }
+
+    var link = document.createElement("a");
+    link.className = "ai-entry";
+    link.href = AI_URL;
+    link.target = "_blank";        // 新标签页打开，不打断看攻略
+    link.rel = "noopener";         // 安全习惯：不把本页句柄交给新页面
+    link.textContent = "问 AI 助手";
+    document.body.appendChild(link);
+})();
+
+// 3) 留言提交：自己发请求，只有"服务器确认成功"才记一次
+// 好处：① 提交不跳页，结果就地显示；② 失败不扣次数
+// 注意：限流记录仍存在访客浏览器里，清缓存就失效，挡的是手滑连点，不是恶意刷
+(function limitComment() {
+    var form = document.querySelector(".form-box[action*='web3forms']");
+
+    if (!form) {
+        return;   // 这一页没有留言表单，跳过
+    }
+
+    var LIMIT = 5;                       // 每天允许的条数
+
+    // 账本名字里带上日期：今天用 ares_cmt_2026-12-13，明天自动换成新的，等于每天清零
+    var today = new Date();
+    var dayKey = "ares_cmt_" + today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+
+    var used = parseInt(localStorage.getItem(dayKey) || "0", 10);   // 已经成功发了几条
+
+    // 剩余次数提示
+    var tip = document.createElement("p");
+    tip.className = "form-tip";
+    tip.textContent = "今天还可以提交 " + (LIMIT - used) + " 条。";
+    form.appendChild(tip);
+
+    // 结果提示区：成功、失败、验证没做，都写在这里，不跳页
+    var result = document.createElement("p");
+    result.className = "form-tip";
+    form.appendChild(result);
+
+    var submitBtn = form.querySelector("button[type='submit']");
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();     // 拦下浏览器的默认跳页，改由下面自己发请求
+
+        if (used >= LIMIT) {
+            result.textContent = "今天已经提交 " + LIMIT + " 条了，明天再来吧。";
+            result.style.color = "#d9534f";
+            return;
+        }
+
+        // 先检查人机验证：hCaptcha 通过后会往表单里塞一个 h-captcha-response
+        var captcha = form.querySelector("textarea[name='h-captcha-response']");
+        if (captcha && !captcha.value) {
+            result.textContent = "请先完成上面的人机验证。";
+            result.style.color = "#d9534f";
+            return;
+        }
+
+        submitBtn.disabled = true;          // 防止连点重复提交
+        submitBtn.textContent = "提交中…";
+        result.textContent = "";
+
+        fetch(form.action, {
+            method: "POST",
+            headers: { "Accept": "application/json" },   // 让服务器回 JSON 而不是跳页
+            // 关键：用 URLSearchParams 转成 URL 编码再发
+            // 若直接传 FormData（multipart 格式），中文字段名会被当成单字节，收件时变成乱码
+            body: new URLSearchParams(new FormData(form))
+        })
+        .then(function (response) {
+            return response.json();
+        })
+        .then(function (res) {
+            if (res.success) {
+                used = used + 1;                              // 只有这里才真正记账
+                localStorage.setItem(dayKey, used);
+                tip.textContent = "今天还可以提交 " + (LIMIT - used) + " 条。";
+                result.textContent = "留言已送达，谢谢！";
+                result.style.color = "#2f6fed";
+                form.reset();                                 // 清空表单
+                if (window.hcaptcha) {
+                    window.hcaptcha.reset();                  // 验证框也要重置
+                }
+            } else {
+                result.textContent = "提交失败：" + (res.message || "请稍后再试");
+                result.style.color = "#d9534f";
+            }
+        })
+        .catch(function () {
+            result.textContent = "网络好像不通，稍后再试。";
+            result.style.color = "#d9534f";
+        })
+        .then(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "提交留言";
+        });
+    });
+})();

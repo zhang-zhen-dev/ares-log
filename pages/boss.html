@@ -50,8 +50,35 @@
                 framespacing="0"
                 allowfullscreen="true"></iframe>
     </div>
-    
+
+    <!-- ===== 留言 / 意见箱 ===== -->
+    <!-- action 换成 Web3Forms 的收件地址：它负责把表单内容转成邮件发给站长 -->
+    <h2>留言 / 意见箱</h2>
+    <form class="form-box wide" action="https://api.web3forms.com/submit" method="POST">
+        <!-- access_key 是你的"收件钥匙"，换成你自己那串才收得到 -->
+        <input type="hidden" name="access_key" value="b3bee1b5-a137-4bc4-85e1-cc9a3f6d0362">
+        <!-- 邮件标题：站长收信时一眼看出留言来自哪一页 -->
+        <input type="hidden" name="subject" value="阿瑞斯日志留言 - 打BOSS小技巧">
+        <!-- 蜜罐字段：真人看不见，机器人会填；填了就会被判定为垃圾 -->
+        <input type="checkbox" name="botcheck" style="display: none;">
+
+        <label for="cmt-name">昵称（可留空）</label>
+        <input type="text" id="cmt-name" name="昵称">
+
+        <label for="cmt-content">留言内容</label>
+        <textarea id="cmt-content" name="留言内容" rows="5" required></textarea>
+
+        <!-- 人机验证：这个空 div 是 hCaptcha 的"停车位"，脚本会往里画一个验证框 -->
+        <div class="h-captcha" data-captcha="true"></div>
+
+        <button type="submit">提交留言</button>
+
+        <p class="form-tip">留言会直接发给站长，不会公开展示。有更好用的逃课点位，欢迎补充。</p>
+    </form>
+
     <script src="../main.js"></script>
+    <!-- 人机验证的脚本：负责把上面的 div 变成真的验证框 -->
+    <script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 
 </html>

@@ -213,6 +213,34 @@ body.dark .form-box input {
     color: #ddd;
 }
 
+/* ===== 留言框（多行输入） ===== */
+/* .wide 是"加宽版"的 form-box，留言框比登录框需要更宽 */
+.form-box.wide {
+    max-width: 560px;
+}
+
+.form-box textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d5d5da;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;        /* 继承页面的中文字体，不然会变成等宽字体 */
+    box-sizing: border-box;
+    resize: vertical;            /* 只允许上下拖动改变高度，不能左右拉 */
+}
+
+.form-box textarea:focus {
+    outline: none;               /* 去掉系统默认的外框 */
+    border-color: #2f6fed;       /* 换成蓝色边框，提示"正在输入这里" */
+}
+
+body.dark .form-box textarea {
+    background: #1c1c1e;
+    border-color: #3a3a3c;
+    color: #ddd;
+}
+
 /* ===== 站内搜索框 ===== */
 .search-box {
     width: 100%;
@@ -358,4 +386,29 @@ body.dark .filter-btn.active {
     background: #2f6fed;
     border-color: #2f6fed;
     color: #fff;
+}
+
+/* ===== 右下角 AI 助手入口：全站悬浮按钮 ===== */
+.ai-entry {
+    position: fixed;          /* 固定在屏幕位置，滚动也不动 */
+    right: 24px;
+    bottom: 24px;
+    z-index: 50;              /* 压在内容之上 */
+    padding: 10px 20px;
+    border-radius: 999px;     /* 胶囊形状 */
+    background: #2f6fed;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    box-shadow: 0 6px 18px rgba(47, 111, 237, 0.35);
+}
+
+.ai-entry:hover {
+    background: #1f5ad4;
+}
+
+/* 夜间模式下按钮亮一点，避免糊在深色背景里 */
+body.dark .ai-entry {
+    background: #4d8bff;
+    box-shadow: 0 6px 18px rgba(77, 139, 255, 0.3);
 }
