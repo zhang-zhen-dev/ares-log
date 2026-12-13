@@ -1,0 +1,361 @@
+/* 这是样式表：整个网站的"皮肤"，三个页面共用这一份 */
+
+/* ===== 全局基调：管整个页面 ===== */
+body {
+    font-family: -apple-system, "PingFang SC", sans-serif;  /* 字体：优先用苹果系统自带的 */
+    background-color: #f7f7f8;   /* 页面底色：极浅的灰，比纯白柔和 */
+    color: #333;                 /* 文字颜色：深灰，比纯黑护眼 */
+    /* 满宽布局：不限制最大宽度，内容铺满整个屏幕 */
+    padding: 32px 48px;          /* 上下 32px、左右 48px，文字不贴着屏幕边缘 */
+    line-height: 1.7;            /* 行高：行与行之间拉开，读起来不挤 */
+}
+
+/* ===== 标题 ===== */
+h1 {
+    font-size: 26px;
+    border-bottom: 2px solid #e5e5e5;  /* 大标题下面画一条浅灰分割线 */
+    padding-bottom: 8px;
+}
+
+h2 {
+    font-size: 20px;
+    margin-top: 32px;            /* 小标题离上面的内容远一点，分段更清楚 */
+}
+
+/* ===== 链接 ===== */
+a {
+    color: #2f6fed;              /* 链接蓝色 */
+    text-decoration: none;       /* 去掉默认下划线，更干净 */
+}
+
+a:hover {
+    text-decoration: underline;  /* 鼠标移上去时再显示下划线（hover = 悬停） */
+}
+
+/* ===== 导航栏 ===== */
+nav {
+    background: #fff;            /* 白底 */
+    border: 1px solid #e5e5e5;   /* 一圈浅灰边框 */
+    border-radius: 8px;          /* 圆角 */
+    padding: 8px 16px;           /* 里面撑开一点空间 */
+}
+
+nav a {
+    margin-right: 16px;          /* 两个链接之间隔开 */
+    font-weight: bold;           /* 加粗 */
+}
+
+/* ===== 卡片列表（攻略列表页专用） ===== */
+/* class="cards" 的元素会被下面几段选中，"."开头表示按 class 名字选 */
+.cards {
+    list-style: none;            /* 去掉列表默认的圆点 */
+    padding: 0;
+}
+
+.cards li {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 10px;         /* 卡片之间留缝 */
+}
+
+.cards li:hover {
+    border-color: #2f6fed;       /* 鼠标移上去，卡片边框变蓝 */
+}
+
+.cards a {
+    display: block;              /* 让整张卡片都能点，不只是文字能点 */
+}
+
+/* ===== 首页顶部封面 ===== */
+.cover {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;           /* 图片按比例填满这块区域，不会拉扁变形 */
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+/* ===== 图片通用规则：文章里插的图也不会撑破版面 ===== */
+img {
+    max-width: 100%;
+}
+
+/* ===== 视频通用规则 ===== */
+.clip {
+    display: block;
+    width: 25%;                  /* 只占屏幕宽度的四分之一，不撑满整行 */
+    border-radius: 12px;
+    background: #000;            /* 播放前先铺黑底，避免出现白块 */
+}
+
+/* 万一以后嵌 B 站的 iframe，也不会撑破版面 */
+video,
+iframe {
+    max-width: 100%;
+}
+
+/* ===== B站视频容器：用 aspect-ratio 固定 16:9，宽度只占四分之一 ===== */
+.video-box {
+    position: relative;
+    width: 25%;                  /* 和首页视频保持一致，只占四分之一宽 */
+    aspect-ratio: 16 / 9;        /* 高度自动按 16:9 算：宽度变小，高度跟着变 */
+    margin: 16px 0 24px;
+}
+
+.video-box iframe {
+    position: absolute;          /* 绝对定位，铺满上面撑出来的那块区域 */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 12px;
+}
+
+/* ===== 夜间模式：body 被贴了 dark 标签时，整套配色翻转 ===== */
+body.dark {
+    background-color: #1a1a1c;
+    color: #ddd;
+}
+
+body.dark h1 {
+    border-bottom-color: #3a3a3c;
+}
+
+body.dark nav,
+body.dark .cards li {
+    background: #262628;
+    border-color: #3a3a3c;
+}
+
+body.dark a {
+    color: #7aa5ff;              /* 夜间用浅一点的蓝，黑底上更清楚 */
+}
+
+/* ===== 导航栏右侧的模式切换按钮 ===== */
+/* # 开头表示按 id 选，选中 id="theme-btn" 的那一个元素 */
+#theme-btn {
+    float: right;                /* 飘到导航条右边 */
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    background: #fff;
+    padding: 2px 10px;
+    cursor: pointer;             /* 鼠标移上去变成小手，提示"能点" */
+}
+
+body.dark #theme-btn {
+    background: #262628;
+    border-color: #3a3a3c;
+    color: #ddd;
+}
+
+/* ===== 登录表单 ===== */
+.form-box {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 24px;
+    max-width: 360px;
+}
+
+.form-box label {
+    display: block;
+    margin: 14px 0 6px;
+    font-size: 14px;
+    color: #666;
+}
+
+.form-box input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d5d5da;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;      /* 让 padding 算在宽度里面，输入框不会溢出 */
+}
+
+.form-box button {
+    margin-top: 22px;
+    width: 100%;
+    padding: 10px;
+    background: #2f6fed;
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.form-tip {
+    font-size: 13px;
+    color: #999;
+    margin-top: 14px;
+}
+
+.form-error {
+    color: #d9534f;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+/* 夜间模式下表单也要跟着变深 */
+body.dark .form-box {
+    background: #242426;
+    border-color: #3a3a3c;
+}
+
+body.dark .form-box input {
+    background: #1c1c1e;
+    border-color: #3a3a3c;
+    color: #ddd;
+}
+
+/* ===== 站内搜索框 ===== */
+.search-box {
+    width: 100%;
+    max-width: 360px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    border: 1px solid #d5d5da;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+/* ===== 折叠面板：浏览器原生，不需要 JS ===== */
+details {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 16px 0;
+}
+
+summary {
+    cursor: pointer;             /* 鼠标变成小手，提示"这里能点" */
+    font-weight: bold;
+    color: #2f6fed;
+}
+
+details[open] summary {
+    margin-bottom: 10px;         /* 展开后和下面的内容隔开一点 */
+}
+
+/* ===== 数据表格 ===== */
+table {
+    width: 100%;
+    max-width: 860px;            /* 太宽了反而难扫，限制一下 */
+    border-collapse: collapse;   /* 相邻边框合成一条，不然会双线 */
+    background: #fff;
+    margin: 16px 0;
+    font-size: 15px;
+}
+
+th,
+td {
+    border: 1px solid #e5e5e5;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+th {
+    background: #f0f2f5;         /* 表头浅灰，和数据行区分开 */
+}
+
+/* ===== 页脚 ===== */
+.site-footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e5e5;
+    color: #999;
+    font-size: 13px;
+}
+
+/* ===== 这三个新元素在夜间模式下的配色 ===== */
+body.dark .search-box,
+body.dark details,
+body.dark table {
+    background: #242426;
+    border-color: #3a3a3c;
+    color: #ddd;
+}
+
+body.dark th {
+    background: #2c2c2e;
+}
+
+body.dark th,
+body.dark td {
+    border-color: #3a3a3c;
+}
+
+body.dark .site-footer {
+    border-top-color: #3a3a3c;
+}
+
+/* ===== 分类按钮 ===== */
+.filters {
+    display: flex;
+    flex-wrap: wrap;             /* 屏幕窄的时候自动换行 */
+    gap: 8px;                    /* 按钮之间留缝 */
+    margin-bottom: 16px;
+}
+
+.filter-btn {
+    padding: 6px 14px;
+    font-size: 14px;
+    border: 1px solid #d5d5da;
+    background: #fff;
+    color: #555;
+    border-radius: 999px;        /* 足够大的圆角 = 胶囊形状 */
+    cursor: pointer;
+}
+
+.filter-btn:hover {
+    border-color: #2f6fed;
+    color: #2f6fed;
+}
+
+.filter-btn.active {
+    background: #2f6fed;
+    border-color: #2f6fed;
+    color: #fff;                 /* 当前选中的那个反色，一眼看得出来 */
+}
+
+/* ===== 收藏星星 ===== */
+.cards li {
+    position: relative;          /* 让里面的星星可以相对卡片定位 */
+}
+
+.cards a {
+    padding-right: 40px;         /* 右边留出位置，文字不会压到星星 */
+}
+
+.star-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%); /* 垂直居中 */
+    background: none;
+    border: 0;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    color: #f0ad4e;
+}
+
+/* 夜间模式的按钮配色 */
+body.dark .filter-btn {
+    background: #242426;
+    border-color: #3a3a3c;
+    color: #bbb;
+}
+
+body.dark .filter-btn.active {
+    background: #2f6fed;
+    border-color: #2f6fed;
+    color: #fff;
+}

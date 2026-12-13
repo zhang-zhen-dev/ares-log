@@ -1,0 +1,70 @@
+<!-- 登录页：这是"假登录"，账号密码写死在 auth.js 里，只用于体验流程 -->
+<!DOCTYPE html>
+
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../style.css">
+    <title>登录 - 阿瑞斯日志</title>
+</head>
+
+<body>
+    <nav>
+        <a href="../index.html">首页</a>
+        <a href="contents.html">目录</a>
+    </nav>
+
+    <h1><p><a href="../index.html">← 返回</a></p>登录</h1>
+
+    <!-- 已经登录时显示这块 -->
+    <div id="logged-in" style="display: none;">
+        <p>你已经登录了，当前用户：<strong id="logged-name"></strong></p>
+        <p><a href="../index.html">回首页</a></p>
+    </div>
+
+    <!-- 未登录时显示表单 -->
+    <form class="form-box" id="login-form">
+        <label for="username">用户名</label>
+        <input type="text" id="username" autocomplete="username" placeholder="试试 ares">
+
+        <label for="password">密码</label>
+        <input type="password" id="password" autocomplete="current-password" placeholder="试试 1234">
+
+        <button type="submit">登录</button>
+
+        <p class="form-error" id="error-msg" style="display: none;"></p>
+        <p class="form-tip"></p> <!--这是练习用的假登录，账号密码写在 auth.js 里，看一眼源码就知道。-->
+    </form>
+
+    <script src="../auth.js"></script>
+    <script>
+        // 页面一打开，先看是不是已经登录过了
+        var currentUser = getLoggedUser();
+        if (currentUser) {
+            document.querySelector("#login-form").style.display = "none";
+            document.querySelector("#logged-in").style.display = "block";
+            document.querySelector("#logged-name").textContent = currentUser;
+        }
+
+        // 提交表单时校验账号密码
+        document.querySelector("#login-form").onsubmit = function (event) {
+            event.preventDefault();     // 阻止表单默认的"刷新页面"行为
+
+            var user = document.querySelector("#username").value.trim();
+            var pass = document.querySelector("#password").value;
+            var errorBox = document.querySelector("#error-msg");
+
+            if (checkAccount(user, pass)) {
+                // 记住登录状态，然后跳回首页
+                localStorage.setItem(LOGIN_KEY, user);
+                location.href = "index.html";
+            } else {
+                errorBox.textContent = "用户名或密码不对，再试一次（提示：ares / 1234）";
+                errorBox.style.display = "block";
+            }
+        };
+    </script>
+</body>
+
+</html>

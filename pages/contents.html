@@ -1,0 +1,57 @@
+<!-- 攻略列表页：把所有攻略的标题列出来，点标题进正文 -->
+<!DOCTYPE html>
+
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- 接线：引入同一份样式表 -->
+    <link rel="stylesheet" href="../style.css">
+    <title>目录 - 阿瑞斯日志</title>
+</head>
+
+<body>
+    <!-- 导航区：<nav> 是专门的"导航"标签 -->
+    <nav>
+        <a href="../index.html">首页</a>
+        <a href="contents.html">目录</a>
+        <button id="theme-btn">夜间模式</button>
+    </nav>
+
+    <h1><p><a href="../index.html">← 返回</a></p>目录</h1>
+
+    <!-- 搜索框：输入关键词，下面的列表会自动筛选（逻辑在 main.js 里） -->
+    <input type="search" id="search-box" class="search-box" placeholder="搜索攻略标题…">
+
+    <!-- 分类按钮：data-cat 的值要和下面每个 li 的 data-cat 对上 -->
+    <div class="filters">
+        <button class="filter-btn active" data-cat="all">全部</button>
+        <button class="filter-btn" data-cat="resource">刷资源</button>
+        <button class="filter-btn" data-cat="weapon">武器</button>
+        <button class="filter-btn" data-cat="boss">BOSS</button>
+        <button class="filter-btn" data-cat="fav">★ 我的收藏</button>
+    </div>
+
+    <!-- 每个 li 里放一个链接，href 指向对应的正文文件 -->
+    <!-- data-cat 是分类；data-key 是收藏用的唯一编号；星星按钮点击即收藏 -->
+    <!-- class="cards"：给列表贴上"卡片"标签，CSS 里用 .cards 选中它 -->
+    <ul class="cards" id="guide-list">
+        <li data-cat="resource" data-key="resource">
+            <button class="star-btn" title="收藏">☆</button>
+            <a href="resource.html">刷资源</a>
+        </li>
+        <li data-cat="weapon" data-key="weapon">
+            <button class="star-btn" title="收藏">☆</button>
+            <a href="weapon.html">武器选择</a>
+        </li>
+        <li data-cat="boss" data-key="boss">
+            <button class="star-btn" title="收藏">☆</button>
+            <a href="boss.html">打BOSS小技巧</a>
+        </li>
+    </ul>
+
+    <!-- 接线2：引入"肌肉" -->
+    <script src="../main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,47 @@
+<!-- 首页：网站的入口，文件名必须是 index.html（行业惯例，服务器默认打开它） -->
+<!DOCTYPE html>
+
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- 接线：告诉浏览器去同一个文件夹找 style.css，用它来打扮页面 -->
+    <link rel="stylesheet" href="style.css">
+    <title>阿瑞斯日志</title>
+</head>
+
+<body>
+    <!-- 导航区：<nav> 是专门的"导航"标签，比 <p> 语义更清楚 -->
+    <nav>
+        <a href="index.html">首页</a>
+        <a href="pages/contents.html">目录</a>
+        <a href="pages/login.html" id="login-link">登录</a>
+        <button id="theme-btn">夜间模式</button>
+    </nav>
+
+    <!-- 顶部封面：图片放在 images 文件夹里，想换图只改 src 里的文件名 -->
+    <img class="cover" src="images/cover2.jpg" alt="阿瑞斯日志封面">
+
+    <h1>《阿瑞斯日志》</h1>
+
+    <p>作为一名游玩时长两年半的阿瑞斯大众玩家，看见最近的游戏揭棺而起，更新频出，不禁颇感欣慰，于是打算在这个网站上记录一些游玩经历。</p>
+
+    <h2>目前内容概览<a href="pages/contents.html">——>前往日志目录</a></h2>
+
+    <!-- class="cards" 让列表套上 style.css 里那套卡片样式 -->
+    <ol class="cards">
+        <li>游戏操作技巧</li> 
+        <li>游戏剧情讨论</li> 
+        <li>游戏经历分享</li> 
+    </ol>
+
+    <!-- 首页视频：文件放在 videos 文件夹里，controls 让它带播放按钮 -->
+    <p>谨以此视频向游戏的复活致以崇高的敬意（不是回光返照）</p>
+    <video class="clip" src="videos/cover-clip.mp4" controls></video>
+
+    <script src="main.js"></script>
+    <!-- 登录状态：决定导航栏显示"登录"还是"退出" -->
+    <script src="auth.js"></script>
+</body>
+
+</html>
