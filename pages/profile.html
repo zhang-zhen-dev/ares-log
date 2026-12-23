@@ -1,0 +1,426 @@
+<!-- 个人中心：从头像菜单进来，需要登录 -->
+<!DOCTYPE html>
+
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../auth.css">
+    <title>个人中心 - 阿瑞斯日志</title>
+
+    <style>
+        /* ---------- 个人中心专用样式 ---------- */
+        .profile {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 28px 0 64px;
+        }
+
+        .profile h1 {
+            margin: 0 0 20px;
+        }
+
+        /* 标签页按钮 */
+        .pf-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .pf-tab {
+            padding: 8px 18px;
+            border: 1px solid #d8d8dc;
+            border-radius: 999px;
+            background: #fff;
+            color: #555;
+            font-size: 14px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .pf-tab.active {
+            border-color: #2f6ded;
+            background: #eef4ff;
+            color: #2f6ded;
+        }
+
+        /* 面板 */
+        .pf-panel {
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            padding: 20px 22px;
+        }
+
+        .pf-panel h2 {
+            margin: 0 0 12px;
+            font-size: 16px;
+        }
+
+        /* 我的信息：一行一条 */
+        .pf-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid #f2f2f4;
+        }
+
+        .pf-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .pf-label {
+            flex: none;
+            width: 88px;
+            color: #8a8a90;
+            font-size: 14px;
+        }
+
+        .pf-value {
+            font-size: 15px;
+            word-break: break-all;
+        }
+
+        .pf-avatar-img {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #e5e5e5;
+            display: block;
+        }
+
+        .pf-avatar-letter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #f0f0f2;
+            color: #2f6ded;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* 我的积分：总分 */
+        .pf-total {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            padding: 4px 0 20px;
+            border-bottom: 1px solid #f2f2f4;
+            margin-bottom: 20px;
+        }
+
+        .pf-total-num {
+            color: #2f6ded;
+            font-size: 40px;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .pf-total-label {
+            color: #8a8a90;
+            font-size: 14px;
+        }
+
+        /* 我的积分：任务条目 */
+        .pf-task {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+        }
+
+        .pf-task:last-child {
+            margin-bottom: 0;
+        }
+
+        .pf-task-name {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .pf-task-desc {
+            margin-top: 4px;
+            color: #8a8a90;
+            font-size: 12px;
+        }
+
+        .pf-task-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: none;
+        }
+
+        .pf-task-reward {
+            color: #2f6ded;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .pf-task-state {
+            padding: 3px 10px;
+            border: 1px solid #d8d8dc;
+            border-radius: 999px;
+            color: #8a8a90;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .pf-task-state.done {
+            border-color: #cfe6d6;
+            background: #eef8f1;
+            color: #2e7d4f;
+        }
+
+        /* ---------- 深色模式 ---------- */
+        body.dark .pf-tab {
+            background: #262628;
+            border-color: #3a3a3c;
+            color: #bbb;
+        }
+
+        body.dark .pf-tab.active {
+            background: #1e2634;
+            border-color: #4a7dff;
+            color: #7aa5ff;
+        }
+
+        body.dark .pf-panel {
+            background: #262628;
+            border-color: #3a3a3c;
+        }
+
+        body.dark .pf-row,
+        body.dark .pf-total {
+            border-bottom-color: #303032;
+        }
+
+        body.dark .pf-label,
+        body.dark .pf-total-label,
+        body.dark .pf-task-desc {
+            color: #9a9aa0;
+        }
+
+        body.dark .pf-total-num,
+        body.dark .pf-task-reward {
+            color: #7aa5ff;
+        }
+
+        body.dark .pf-task {
+            border-color: #38383a;
+        }
+
+        body.dark .pf-task-state {
+            border-color: #444;
+            color: #9a9aa0;
+        }
+
+        body.dark .pf-task-state.done {
+            background: #17301f;
+            border-color: #2b4a37;
+            color: #6ec994;
+        }
+
+        body.dark .pf-avatar-letter {
+            background: #333;
+            color: #7aa5ff;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="../index.html">首页</a>
+        <a href="contents.html">目录</a>
+        <a href="all-comments.html">全部评论</a>
+        <a href="shop.html">积分商店</a>
+        <a href="feedback.html">留言箱</a>
+        <button id="theme-btn">夜间模式</button>
+    </nav>
+
+    <main class="profile">
+        <h1>个人中心</h1>
+
+        <div class="pf-tabs">
+            <button type="button" class="pf-tab active" data-tab="info">我的信息</button>
+            <button type="button" class="pf-tab" data-tab="points">我的积分</button>
+        </div>
+
+        <!-- 我的信息 -->
+        <section class="pf-panel" id="panel-info">
+            <div class="pf-row">
+                <span class="pf-label">头像</span>
+                <span id="pf-avatar"></span>
+            </div>
+            <div class="pf-row">
+                <span class="pf-label">用户名</span>
+                <span class="pf-value" id="pf-name">读取中…</span>
+            </div>
+            <div class="pf-row">
+                <span class="pf-label">绑定邮箱</span>
+                <span class="pf-value" id="pf-email">读取中…</span>
+            </div>
+            <div class="pf-row">
+                <span class="pf-label">注册时间</span>
+                <span class="pf-value" id="pf-joined">读取中…</span>
+            </div>
+        </section>
+
+        <!-- 我的积分 -->
+        <section class="pf-panel" id="panel-points" hidden>
+            <div class="pf-total">
+                <span class="pf-total-num" id="pf-points">0</span>
+                <span class="pf-total-label">总积分</span>
+            </div>
+
+            <h2>今日任务</h2>
+
+            <div class="pf-task" id="task-login">
+                <div>
+                    <div class="pf-task-name">每日登录</div>
+                    <div class="pf-task-desc">每天第一次打开网站或登录时自动到账</div>
+                </div>
+                <div class="pf-task-right">
+                    <span class="pf-task-reward">+100</span>
+                    <span class="pf-task-state">读取中…</span>
+                </div>
+            </div>
+
+            <div class="pf-task" id="task-comment">
+                <div>
+                    <div class="pf-task-name">每日发言</div>
+                    <div class="pf-task-desc">每天发表第一条评论时自动到账（仅一次）</div>
+                </div>
+                <div class="pf-task-right">
+                    <span class="pf-task-reward">+20</span>
+                    <span class="pf-task-state">读取中…</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="../main.js"></script>
+    <script src="../auth-nav.js"></script>
+
+    <script>
+        (function ()
+        {
+            // ---------- 标签页切换 ----------
+            var tabs = document.querySelectorAll(".pf-tab");
+
+            for (var i = 0; i < tabs.length; i++)
+            {
+                tabs[i].onclick = function ()
+                {
+                    var target = this.getAttribute("data-tab");
+
+                    for (var j = 0; j < tabs.length; j++)
+                    {
+                        tabs[j].classList.toggle("active", tabs[j] === this);
+                    }
+
+                    document.getElementById("panel-info").hidden = target !== "info";
+                    document.getElementById("panel-points").hidden = target !== "points";
+                };
+            }
+
+            // ---------- 渲染任务状态 ----------
+            function paintTask(id, task)
+            {
+                var box = document.getElementById(id);
+                if (!box) return;
+
+                box.querySelector(".pf-task-reward").textContent = "+" + task.reward;
+
+                var state = box.querySelector(".pf-task-state");
+                if (task.done)
+                {
+                    state.textContent = "今日已完成";
+                    state.classList.add("done");
+                }
+                else
+                {
+                    state.textContent = "今日未完成";
+                    state.classList.remove("done");
+                }
+            }
+
+            // ---------- 渲染整页 ----------
+            function render(data)
+            {
+                // 头像
+                var box = document.getElementById("pf-avatar");
+                box.innerHTML = "";
+
+                if (data.avatar)
+                {
+                    var img = document.createElement("img");
+                    img.className = "pf-avatar-img";
+                    img.src = data.avatar;
+                    img.alt = "头像";
+                    box.appendChild(img);
+                }
+                else
+                {
+                    var letter = document.createElement("div");
+                    letter.className = "pf-avatar-letter";
+                    letter.textContent = data.username.charAt(0).toUpperCase();
+                    box.appendChild(letter);
+                }
+
+                document.getElementById("pf-name").textContent = data.username;
+                document.getElementById("pf-email").textContent = data.email || "未绑定";
+                document.getElementById("pf-joined").textContent = data.createdAt
+                    ? new Date(data.createdAt).toLocaleDateString("zh-CN")
+                    : "未知";
+                document.getElementById("pf-points").textContent = data.points;
+
+                paintTask("task-login", data.tasks.login);
+                paintTask("task-comment", data.tasks.comment);
+            }
+
+            // ---------- 拉数据 ----------
+            fetch("../api/profile", { credentials: "same-origin" })
+                .then(function (r)
+                {
+                    // 没登录：送去登录页，登录完原路返回这里
+                    if (r.status === 401)
+                    {
+                        location.href = "login.html?next=" + encodeURIComponent("/pages/profile.html");
+                        return null;
+                    }
+                    return r.json();
+                })
+                .then(function (data)
+                {
+                    if (!data) return;
+                    if (data.error)
+                    {
+                        location.href = "login.html?next=" + encodeURIComponent("/pages/profile.html");
+                        return;
+                    }
+                    render(data);
+                })
+                .catch(function ()
+                {
+                    document.getElementById("pf-name").textContent = "连不上后端，确认 server 是否开启";
+                    document.getElementById("pf-email").textContent = "—";
+                    document.getElementById("pf-joined").textContent = "—";
+                });
+        })();
+    </script>
+</body>
+
+</html>

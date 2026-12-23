@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../auth.css">
+    <link rel="stylesheet" href="../comments.css">
+    <title>留言箱 - 阿瑞斯日志</title>
+</head>
+
+<body>
+    <!-- 防白闪：抢在页面画出来之前先判断夜间模式，避免先闪一下浅色再变深 -->
+    <script>
+        // 本地账本里记的是 dark，就立刻给 body 贴上 dark，样式立即生效
+        if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
+    </script>
+    <!-- 导航区：<nav> 是专门的"导航"标签，比 <p> 语义更清楚 -->
+    <nav>
+        <a href="../index.html">首页</a>
+        <a href="contents.html">目录</a>
+        <a href="all-comments.html">全部评论</a>
+        <a href="shop.html">积分商店</a>
+        <a href="feedback.html">留言箱</a>
+        <button id="theme-btn">夜间模式</button>
+    </nav>
+
+    <h1>留言箱</h1>
+    <p class="lead">这里的内容只发给站长，不会公开显示。想公开发言，去各篇攻略底部的评论区。</p>
+
+    <form class="box" action="https://api.web3forms.com/submit" method="POST">
+        <!-- access_key 是收件钥匙，公开也无妨：它只能投递，不能读取 -->
+        <input type="hidden" name="access_key" value="b3bee1b5-a137-4bc4-85e1-cc9a3f6d0362">
+        <input type="hidden" name="subject" value="阿瑞斯日志 - 留言箱">
+
+        <label for="fb-name">怎么称呼你（可不填）</label>
+        <input class="field" type="text" id="fb-name" name="昵称" placeholder="匿名玩家">
+
+        <label for="fb-content">想说的话</label>
+        <textarea class="field" id="fb-content" name="留言内容" rows="5" required
+            placeholder="发现日志有误、想补充内容、或者只是想聊两句，都可以写在这里"></textarea>
+
+        <button class="btn" type="submit">提交留言</button>
+        <p class="hint">提交后会直接发到站长邮箱，站长回复也可能通过邮件联系你。</p>
+    </form>
+
+    <script src="../main.js"></script>
+    <script src="https://web3forms.com/client/script.js" async defer></script>
+    <script src="../auth-nav.js"></script>
+</body>
+
+</html>

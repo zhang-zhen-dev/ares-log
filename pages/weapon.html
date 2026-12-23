@@ -5,14 +5,24 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../auth.css">
     <title>武器选择 - 阿瑞斯日志</title>
+    <link rel="stylesheet" href="../comments.css">
 </head>
 
 <body>
-    <!-- 导航区：升级为 <nav>，和其他页面保持一致 -->
+    <!-- 防白闪：抢在页面画出来之前先判断夜间模式，避免先闪一下浅色再变深 -->
+    <script>
+        // 本地账本里记的是 dark，就立刻给 body 贴上 dark，样式立即生效
+        if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
+    </script>
+    <!-- 导航区：<nav> 是专门的"导航"标签，比 <p> 语义更清楚 -->
     <nav>
         <a href="../index.html">首页</a>
         <a href="contents.html">目录</a>
+        <a href="all-comments.html">全部评论</a>
+        <a href="shop.html">积分商店</a>
+        <a href="feedback.html">留言箱</a>
         <button id="theme-btn">夜间模式</button>
     </nav>
 
@@ -95,34 +105,10 @@
     <h2>三、一次性武器</h2>
     <p>召唤物，如棘刺陷阱、小小能、冈布尔球等等</p>
 
-    <!-- ===== 留言 / 意见箱 ===== -->
-    <!-- action 换成 Web3Forms 的收件地址：它负责把表单内容转成邮件发给站长 -->
-    <h2>留言 / 意见箱</h2>
-    <form class="form-box wide" action="https://api.web3forms.com/submit" method="POST">
-        <!-- access_key 是你的"收件钥匙"，换成你自己那串才收得到 -->
-        <input type="hidden" name="access_key" value="b3bee1b5-a137-4bc4-85e1-cc9a3f6d0362">
-        <!-- 邮件标题：站长收信时一眼看出留言来自哪一页 -->
-        <input type="hidden" name="subject" value="阿瑞斯日志留言 - 武器选择">
-        <!-- 蜜罐字段：真人看不见，机器人会填；填了就会被判定为垃圾 -->
-        <input type="checkbox" name="botcheck" style="display: none;">
-
-        <label for="cmt-name">昵称（可留空）</label>
-        <input type="text" id="cmt-name" name="昵称">
-
-        <label for="cmt-content">留言内容</label>
-        <textarea id="cmt-content" name="留言内容" rows="5" required></textarea>
-
-        <!-- 人机验证：这个空 div 是 hCaptcha 的"停车位"，脚本会往里画一个验证框 -->
-        <div class="h-captcha" data-captcha="true"></div>
-
-        <button type="submit">提交留言</button>
-
-        <p class="form-tip">留言会直接发给站长，不会公开展示。武器数据有出入、有更好用的搭配，都可以写在这里。</p>
-    </form>
-
+    
     <script src="../main.js"></script>
-    <!-- 人机验证的脚本：负责把上面的 div 变成真的验证框 -->
-    <script src="https://web3forms.com/client/script.js" async defer></script>
+    <script src="../comments-widget.js"></script>
+    <script src="../auth-nav.js"></script>
 </body>
 
 </html>

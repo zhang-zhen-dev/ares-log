@@ -1,0 +1,228 @@
+/* 留言页专用样式：只被 pages/comments.html 引入，不影响其他页面 */
+
+.lead {
+    color: #4a4a4f;
+    margin-bottom: 6px;
+}
+
+.hint {
+    color: #8a8a90;
+    font-size: 14px;
+}
+
+.box {
+    border: 1px solid #e4e4e9;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 16px 0 22px;
+    background: #fff;
+}
+
+.box h2 {
+    margin: 0 0 10px;
+    font-size: 17px;
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.field {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    margin: 6px 0;
+    border: 1px solid #d8d8de;
+    border-radius: 9px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #fff;
+    color: #1c1c1e;
+}
+
+.field:focus {
+    outline: none;
+    border-color: #2f6df6;
+}
+
+.btn {
+    padding: 10px 20px;
+    margin-top: 8px;
+    border: 0;
+    border-radius: 9px;
+    background: #2f6df6;
+    color: #fff;
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #2059d4;
+}
+
+.btn.ghost {
+    background: #ececf0;
+    color: #333;
+}
+
+.btn.ghost:hover {
+    background: #e0e0e6;
+}
+
+.comment {
+    border-bottom: 1px solid #f0f0f3;
+    padding: 12px 0;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.comment b {
+    color: #2f6df6;
+}
+
+.comment .time {
+    color: #9a9aa0;
+    font-size: 12px;
+    margin-left: 10px;
+}
+
+/* 夜间模式下的留言页配色 */
+body.dark .box {
+    background: #1f2023;
+    border-color: #2e3033;
+}
+
+body.dark .field {
+    background: #17181a;
+    border-color: #3a3c40;
+    color: #e8e8ea;
+}
+
+body.dark .btn.ghost {
+    background: #2a2c30;
+    color: #d8d8dc;
+}
+
+body.dark .comment {
+    border-color: #2a2c30;
+}
+
+/* ================================================================
+   以下是 comments-widget.js 自动生成的评论区用到的样式
+   ================================================================ */
+
+.cmt-wrap {
+    margin: 44px 0 20px;
+    border-top: 1px solid #e4e4e9;
+    padding-top: 20px;
+}
+
+.cmt-wrap h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.cmt-status {
+    margin: 0 0 10px;
+    color: #8a8a90;
+    font-size: 13px;
+}
+
+/* 未登录时的那条提示 */
+.cmt-guest {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border: 1px dashed #c2d0ea;
+    border-radius: 10px;
+    background: #f4f7fd;
+    color: #46536d;
+    font-size: 14px;
+}
+
+.cmt-post {
+    margin: 0 0 10px;
+}
+
+.cmt-empty {
+    color: #9a9aa0;
+    font-size: 14px;
+}
+
+/* 一条评论整体改成横向：左边头像，右边文字 */
+.comment {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.cmt-avatar {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #f0f1f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.cmt-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.cmt-body {
+    flex: 1 1 auto;
+    min-width: 0;              /* 长串字母也能自动换行，不把版面撑破 */
+}
+
+.cmt-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+}
+
+.cmt-text {
+    margin: 2px 0 0;
+}
+
+/* 汇总页里"来自：某篇攻略"那一行 */
+.cmt-from {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #9a9aa0;
+}
+
+.cmt-from a {
+    color: #2f6ded;
+    text-decoration: none;
+}
+
+.cmt-from a:hover {
+    text-decoration: underline;
+}
+
+body.dark .cmt-from {
+    color: #8a8a90;
+}
+
+/* 夜间模式 */
+body.dark .cmt-wrap {
+    border-color: #2a2c30;
+}
+
+body.dark .cmt-guest {
+    background: #1f2230;
+    border-color: #38415c;
+    color: #a9bcd8;
+}
+
+body.dark .cmt-avatar {
+    background: #2a2c30;
+}

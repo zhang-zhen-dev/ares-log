@@ -1,2 +1,24 @@
 # 列在这里的东西，git 一律无视，不会进仓库
 .DS_Store
+
+# 后端本地数据：含用户密码哈希和留言，绝不能进仓库
+data.json
+
+# 后端数据（新路径）
+server/data.json
+
+# 本地 https 证书：私钥绝不能进仓库
+server/key.pem
+server/cert.pem
+
+# 发件邮箱授权码：你自己创建的这个文件，绝不能进仓库
+server/mail-config.json
+
+# 依赖包：体积大，用 npm install 就能重新装回来
+server/node_modules
+
+# 二进制安装包（172MB，不进仓库，改发 GitHub Release）
+server/downloads/
+
+# 用户上传的头像等运行时数据
+server/avatars/

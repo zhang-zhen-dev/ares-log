@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../auth.css">
+    <link rel="stylesheet" href="../comments.css">
+    <title>全部评论 - 阿瑞斯日志</title>
+</head>
+
+<body>
+    <!-- 防白闪：抢在页面画出来之前先判断夜间模式，避免先闪一下浅色再变深 -->
+    <script>
+        // 本地账本里记的是 dark，就立刻给 body 贴上 dark，样式立即生效
+        if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
+    </script>
+    <!-- 导航区：和其他页面保持一致 -->
+    <nav>
+        <a href="../index.html">首页</a>
+        <a href="contents.html">目录</a>
+        <a href="all-comments.html">全部评论</a>
+        <a href="shop.html">积分商店</a>
+        <a href="feedback.html">留言箱</a>
+        <button id="theme-btn">夜间模式</button>
+    </nav>
+
+    <h1>全部评论</h1>
+    <p>这里按时间从新到旧列出全站所有玩家的评论，谁都能看。想发言，去对应攻略页的最底下。</p>
+    <p class="cmt-status" id="all-count">正在读取…</p>
+
+    <div id="all-list"></div>
+
+    <script src="../main.js"></script>
+    <script src="../auth-nav.js"></script>
+    <script>
+        // 把后端存的页面路径，翻译成"人看得懂的名字 + 能点的链接"
+        // 没列在这里的页面，就直接把路径原样显示，方便以后加新页忘记登记
+        var PAGES = {
+            "/":                            { name: "首页", href: "../index.html" },
+            "/index.html":                  { name: "首页", href: "../index.html" },
+            "/pages/contents.html":         { name: "日志目录", href: "contents.html" },
+            "/pages/boss.html":             { name: "打BOSS小技巧", href: "boss.html" },
+            "/pages/weapon.html":           { name: "武器选择", href: "weapon.html" },
+            "/pages/resource.html":         { name: "刷资源攻略", href: "resource.html" },
+            "/pages/resources_coin.html":   { name: "银币", href: "resources_coin.html" },
+            "/pages/resources_forest.html": { name: "森林基础资源", href: "resources_forest.html" },
+            "/pages/resources_spine.html":  { name: "棘刺", href: "resources_spine.html" },
+            "/pages/feedback.html":         { name: "留言箱", href: "feedback.html" }
+        };
+
+        function el(tag, className, text)
+        {
+            var node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text !== undefined) node.textContent = text;
+            return node;
+        }
+
+        // 没上传头像时，用用户名算一个固定颜色（跟导航栏那颗圆一致）
+        function colorOf(name)
+        {
+            var sum = 0;
+            for (var i = 0; i < name.length; i++)
+            {
+                sum += name.charCodeAt(i);
+            }
+            return "hsl(" + (sum * 37 % 360) + ", 55%, 45%)";
+        }
+
+        function avatarNode(item)
+        {
+            var box = el("span", "cmt-avatar");
+
+            if (item.avatar)
+            {
+                var img = document.createElement("img");
+                img.src = item.avatar;
+                img.alt = "";
+                box.appendChild(img);
+            }
+            else
+            {
+                box.textContent = item.username.charAt(0).toUpperCase();
+                box.style.color = colorOf(item.username);
+            }
+
+            return box;
+        }
+
+        var listEl = document.querySelector("#all-list");
+        var countEl = document.querySelector("#all-count");
+
+        fetch("/api/comments", { credentials: "same-origin" })
+            .then(function (r) { return r.json(); })
+            .then(function (list)
+            {
+                listEl.innerHTML = "";
+
+                if (!list.length)
+                {
+                    countEl.textContent = "全站还没有任何评论。";
+                    return;
+                }
+
+                countEl.textContent = "全站共 " + list.length + " 条评论。";
+
+                list.forEach(function (item)
+                {
+                    var page = PAGES[item.page] || { name: item.page, href: null };
+
+                    var row = el("div", "comment");
+                    row.appendChild(avatarNode(item));
+
+                    var body = el("div", "cmt-body");
+
+                    var head = el("div", "cmt-head");
+                    head.appendChild(el("b", null, item.username));
+                    head.appendChild(el("span", "time", new Date(item.createdAt).toLocaleString()));
+                    body.appendChild(head);
+
+                    body.appendChild(el("p", "cmt-text", item.content));
+
+                    // "来自"那一行：知道这条评论属于哪篇攻略，还能点过去
+                    var from = el("p", "cmt-from", "来自：");
+                    if (page.href)
+                    {
+                        var link = el("a", null, page.name);
+                        link.href = page.href;
+                        from.appendChild(link);
+                    }
+                    else
+                    {
+                        from.appendChild(el("span", null, page.name));
+                    }
+                    body.appendChild(from);
+
+                    row.appendChild(body);
+                    listEl.appendChild(row);
+                });
+            })
+            .catch(function ()
+            {
+                countEl.textContent = "连不上后端，确认 server 是不是开着。";
+            });
+    </script>
+</body>
+
+</html>

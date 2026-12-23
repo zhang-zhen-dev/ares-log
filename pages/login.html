@@ -1,69 +1,233 @@
-<!-- 登录页：这是"假登录"，账号密码写死在 auth.js 里，只用于体验流程 -->
 <!DOCTYPE html>
 
 <html lang="zh">
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../auth.css">
     <title>登录 - 阿瑞斯日志</title>
 </head>
 
 <body>
+    <!-- 防白闪：抢在页面画出来之前先判断夜间模式，避免先闪一下浅色再变深 -->
+    <script>
+        // 本地账本里记的是 dark，就立刻给 body 贴上 dark，样式立即生效
+        if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
+    </script>
+    <!-- 导航区：和其他页面保持一致 -->
     <nav>
         <a href="../index.html">首页</a>
         <a href="contents.html">目录</a>
+        <a href="all-comments.html">全部评论</a>
+        <a href="shop.html">积分商店</a>
+        <a href="feedback.html">留言箱</a>
+        <button id="theme-btn">夜间模式</button>
     </nav>
 
-    <h1><p><a href="../index.html">← 返回</a></p>登录</h1>
+    <h1>登录 / 注册</h1>
+    <p>发表评论需要登录。账号只存在你自己这台电脑的 server/data.json 里，不会上传到任何地方。</p>
 
-    <!-- 已经登录时显示这块 -->
-    <div id="logged-in" style="display: none;">
-        <p>你已经登录了，当前用户：<strong id="logged-name"></strong></p>
-        <p><a href="../index.html">回首页</a></p>
+    <div class="lg-box">
+        <label for="lg-user">用户名</label>
+        <input class="lg-input" id="lg-user" type="text" autocomplete="username"
+               placeholder="起个名字，不超过 20 个字">
+
+        <label for="lg-pass">密码</label>
+        <input class="lg-input" id="lg-pass" type="password" autocomplete="current-password"
+               placeholder="至少 6 位">
+
+        <label for="lg-email">邮箱（注册时填）</label>
+        <input class="lg-input" id="lg-email" type="email" autocomplete="email"
+               placeholder="用来接收验证码，登录时不用填">
+
+        <label for="lg-code">验证码</label>
+        <div style="display: flex; gap: 8px; align-items: stretch;">
+            <input class="lg-input" id="lg-code" type="text" inputmode="numeric"
+                   placeholder="6 位数字" style="flex: 1; margin: 0;">
+            <button class="lg-btn ghost" id="lg-send" style="white-space: nowrap;">发送验证码</button>
+        </div>
+
+        <div class="lg-actions">
+            <button class="lg-btn" id="lg-login">登录</button>
+            <button class="lg-btn ghost" id="lg-register">注册新账号</button>
+        </div>
+
+        <p class="lg-msg" id="lg-msg"></p>
     </div>
 
-    <!-- 未登录时显示表单 -->
-    <form class="form-box" id="login-form">
-        <label for="username">用户名</label>
-        <input type="text" id="username" autocomplete="username" placeholder="试试 ares">
-
-        <label for="password">密码</label>
-        <input type="password" id="password" autocomplete="current-password" placeholder="试试 1234">
-
-        <button type="submit">登录</button>
-
-        <p class="form-error" id="error-msg" style="display: none;"></p>
-        <p class="form-tip"></p> <!--这是练习用的假登录，账号密码写在 auth.js 里，看一眼源码就知道。-->
-    </form>
-
-    <script src="../auth.js"></script>
+    <script src="../main.js"></script>
     <script>
-        // 页面一打开，先看是不是已经登录过了
-        var currentUser = getLoggedUser();
-        if (currentUser) {
-            document.querySelector("#login-form").style.display = "none";
-            document.querySelector("#logged-in").style.display = "block";
-            document.querySelector("#logged-name").textContent = currentUser;
+        // 登录成功后要跳回哪一页？
+        // 上层页面跳过来时会带上 ?next=原页面地址，没带就回首页
+        var params = new URLSearchParams(location.search);
+        var next = params.get("next") || "/index.html";
+
+        var userInput = document.querySelector("#lg-user");
+        var passInput = document.querySelector("#lg-pass");
+        var emailInput = document.querySelector("#lg-email");
+        var codeInput = document.querySelector("#lg-code");
+        var sendBtn = document.querySelector("#lg-send");
+        var msg = document.querySelector("#lg-msg");
+
+        function show(text, ok)
+        {
+            msg.textContent = text;
+            msg.className = "lg-msg " + (ok ? "ok" : "err");
         }
 
-        // 提交表单时校验账号密码
-        document.querySelector("#login-form").onsubmit = function (event) {
-            event.preventDefault();     // 阻止表单默认的"刷新页面"行为
+        function send(url)
+        {
+            return fetch(url, {
+                method: "POST",
+                credentials: "same-origin",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    username: userInput.value.trim(),
+                    password: passInput.value
+                })
+            }).then(function (r) { return r.json(); });
+        }
 
-            var user = document.querySelector("#username").value.trim();
-            var pass = document.querySelector("#password").value;
-            var errorBox = document.querySelector("#error-msg");
-
-            if (checkAccount(user, pass)) {
-                // 记住登录状态，然后跳回首页
-                localStorage.setItem(LOGIN_KEY, user);
-                location.href = "index.html";
-            } else {
-                errorBox.textContent = "用户名或密码不对，再试一次（提示：ares / 1234）";
-                errorBox.style.display = "block";
+        // 登录
+        document.querySelector("#lg-login").onclick = function ()
+        {
+            if (!userInput.value.trim() || !passInput.value)
+            {
+                show("用户名和密码都要填", false);
+                return;
             }
+
+            send("/api/login").then(function (res)
+            {
+                if (res.error)
+                {
+                    show(res.error, false);
+                    return;
+                }
+                show("登录成功（" + res.username + "），正在返回…", true);
+                setTimeout(function () { location.href = next; }, 500);
+            }).catch(function ()
+            {
+                show("连不上后端，确认 server 是不是开着的", false);
+            });
         };
+
+        // 注册第 1 步：发送验证码到邮箱
+        sendBtn.onclick = function ()
+        {
+            if (!userInput.value.trim() || !passInput.value)
+            {
+                show("先把用户名和密码填上", false);
+                return;
+            }
+            if (!emailInput.value.trim())
+            {
+                show("请填写要接收验证码的邮箱", false);
+                return;
+            }
+
+            sendBtn.disabled = true;
+            sendBtn.textContent = "发送中…";
+
+            fetch("/api/register/send-code", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    username: userInput.value.trim(),
+                    password: passInput.value,
+                    email: emailInput.value.trim()
+                })
+            }).then(function (r) { return r.json(); }).then(function (res)
+            {
+                if (res.error)
+                {
+                    show(res.error, false);
+                    sendBtn.disabled = false;
+                    sendBtn.textContent = "发送验证码";
+                    return;
+                }
+
+                show("验证码已发到 " + emailInput.value.trim() + "，10 分钟内有效", true);
+
+                // 60 秒倒计时，防止连续点
+                var left = 60;
+                sendBtn.textContent = left + " 秒后重发";
+                var timer = setInterval(function ()
+                {
+                    left--;
+                    if (left <= 0)
+                    {
+                        clearInterval(timer);
+                        sendBtn.disabled = false;
+                        sendBtn.textContent = "发送验证码";
+                    }
+                    else
+                    {
+                        sendBtn.textContent = left + " 秒后重发";
+                    }
+                }, 1000);
+            }).catch(function ()
+            {
+                show("连不上后端，确认 server 是不是开着的", false);
+                sendBtn.disabled = false;
+                sendBtn.textContent = "发送验证码";
+            });
+        };
+
+        // 注册第 2 步：带着验证码完成注册
+        document.querySelector("#lg-register").onclick = function ()
+        {
+            if (!userInput.value.trim() || !passInput.value)
+            {
+                show("用户名和密码都要填", false);
+                return;
+            }
+            if (!emailInput.value.trim())
+            {
+                show("请填写邮箱", false);
+                return;
+            }
+            if (!codeInput.value.trim())
+            {
+                show("请填写邮箱里收到的验证码", false);
+                return;
+            }
+
+            fetch("/api/register", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    username: userInput.value.trim(),
+                    password: passInput.value,
+                    email: emailInput.value.trim(),
+                    code: codeInput.value.trim()
+                })
+            }).then(function (r) { return r.json(); }).then(function (res)
+            {
+                if (res.error)
+                {
+                    show(res.error, false);
+                    return;
+                }
+                show("注册成功，现在点「登录」", true);
+            }).catch(function ()
+            {
+                show("连不上后端，确认 server 是不是开着", false);
+            });
+        };
+
+        // 在密码框里按回车 = 点登录
+        passInput.addEventListener("keydown", function (event)
+        {
+            if (event.key === "Enter")
+            {
+                document.querySelector("#lg-login").click();
+            }
+        });
     </script>
 </body>
 

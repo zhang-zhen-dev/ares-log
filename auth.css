@@ -1,0 +1,225 @@
+/* ================================================================
+   auth.css —— 跟"登录"有关的三块样式
+   ① 导航栏最左边的圆形入口
+   ② 点开入口后弹出的头像小卡片
+   ③ 登录页（pages/login.html）的表单
+   其他页面只引用，不会互相影响
+   ================================================================ */
+
+/* ---------- ① 圆形入口 ---------- */
+
+/* 这层是"定位原点"：圆形按钮和弹出卡片都挂在它里面，
+   卡片用 absolute 就能精准贴在按钮正下方 */
+.nav-user-wrap {
+    float: left;          /* 靠左浮，后面的"首页/目录/留言箱"自动排到右边 */
+    position: relative;
+    margin-right: 14px;
+}
+
+.nav-user {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid #d8d8dc;
+    border-radius: 50%;        /* 50% = 正圆 */
+    background: #fff;
+    color: #2f6ded;
+    font-size: 10px;           /* 小一点，"登录"两个字才塞得进小圆 */
+    font-weight: bold;
+    line-height: 1;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;          /* 头像超出圆的部分裁掉 */
+}
+
+.nav-user:hover {
+    border-color: #2f6ded;
+}
+
+.nav-user img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;         /* 图片裁成正方形填满，不被拉扁 */
+    display: block;
+}
+
+/* ---------- ② 点头像弹出的卡片 ---------- */
+
+.user-card {
+    display: none;             /* 默认藏着，点一下才加 .show 显示 */
+    position: absolute;
+    top: 38px;                 /* 贴着圆形按钮下方 */
+    left: 0;
+    width: 190px;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+    z-index: 50;               /* 压在页面内容上面，不被遮住 */
+    font-size: 13px;
+}
+
+.user-card.show {
+    display: block;
+}
+
+.uc-name {
+    font-weight: bold;
+    margin-bottom: 8px;
+    word-break: break-all;     /* 长用户名自动换行，不撑破卡片 */
+}
+
+.uc-btn {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 8px;
+    padding: 6px;
+    border: 1px solid #d8d8dc;
+    border-radius: 6px;
+    background: #fff;
+    color: #333;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.uc-btn:hover {
+    border-color: #2f6ded;
+    color: #2f6ded;
+}
+
+/* 个人中心：菜单里最显眼的那一项 */
+.uc-btn.uc-primary {
+    border-color: #2f6ded;
+    color: #2f6ded;
+    font-weight: bold;
+}
+
+body.dark .uc-btn.uc-primary {
+    border-color: #4a7dff;
+    color: #7aa5ff;
+}
+
+.uc-tip {
+    margin: 6px 0 0;
+    color: #8a8a90;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ---------- ③ 登录页 ---------- */
+
+.lg-box {
+    max-width: 360px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 18px;
+}
+
+.lg-box label {
+    display: block;
+    margin: 14px 0 5px;
+    font-size: 13px;
+    color: #6b6b72;
+}
+
+.lg-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 11px;
+    border: 1px solid #d8d8dc;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #fff;
+    color: #1c1c1e;
+}
+
+.lg-input:focus {
+    outline: none;
+    border-color: #2f6ded;
+}
+
+.lg-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.lg-btn {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #2f6ded;
+    border-radius: 8px;
+    background: #2f6ded;
+    color: #fff;
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.lg-btn:hover {
+    background: #2059d4;
+}
+
+.lg-btn.ghost {
+    background: #fff;
+    color: #2f6ded;
+}
+
+.lg-btn.ghost:hover {
+    background: #eef3ff;
+}
+
+.lg-msg {
+    min-height: 22px;
+    margin: 14px 0 0;
+    font-size: 13px;
+}
+
+.lg-msg.err {
+    color: #d9534f;
+}
+
+.lg-msg.ok {
+    color: #2f8f4e;
+}
+
+/* ---------- 夜间模式 ---------- */
+
+body.dark .nav-user,
+body.dark .user-card,
+body.dark .uc-btn,
+body.dark .lg-box,
+body.dark .lg-input {
+    background: #262628;
+    border-color: #3a3a3c;
+    color: #ddd;
+}
+
+body.dark .nav-user {
+    color: #7aa5ff;
+}
+
+body.dark .lg-input {
+    color: #e8e8ea;
+}
+
+body.dark .uc-tip,
+body.dark .lg-box label {
+    color: #9a9aa0;
+}
+
+body.dark .lg-btn.ghost {
+    background: #262628;
+    border-color: #4a7dff;
+    color: #7aa5ff;
+}

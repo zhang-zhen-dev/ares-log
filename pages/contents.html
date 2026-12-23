@@ -7,14 +7,23 @@
     <meta charset="UTF-8">
     <!-- 接线：引入同一份样式表 -->
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../auth.css">
     <title>目录 - 阿瑞斯日志</title>
 </head>
 
 <body>
-    <!-- 导航区：<nav> 是专门的"导航"标签 -->
+    <!-- 防白闪：抢在页面画出来之前先判断夜间模式，避免先闪一下浅色再变深 -->
+    <script>
+        // 本地账本里记的是 dark，就立刻给 body 贴上 dark，样式立即生效
+        if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
+    </script>
+    <!-- 导航区：<nav> 是专门的"导航"标签，比 <p> 语义更清楚 -->
     <nav>
         <a href="../index.html">首页</a>
         <a href="contents.html">目录</a>
+        <a href="all-comments.html">全部评论</a>
+        <a href="shop.html">积分商店</a>
+        <a href="feedback.html">留言箱</a>
         <button id="theme-btn">夜间模式</button>
     </nav>
 
@@ -52,6 +61,7 @@
 
     <!-- 接线2：引入"肌肉" -->
     <script src="../main.js"></script>
+    <script src="../auth-nav.js"></script>
 </body>
 
 </html>
